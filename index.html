@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarah's Closet 🗝️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-image: url('background.png');
+            background-repeat: repeat;
+            background-size: auto;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Closet Container */
+        .closet-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 2rem;
+            position: relative;
+        }
+
+        /* Closet Image */
+        .closet-image {
+            max-width: 500px;
+            width: 90%;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .closet-image:hover {
+            transform: scale(1.02);
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .closet-open {
+            animation: none;
+        }
+
+        /* Menu inside closet */
+        .menu-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+            z-index: 10;
+        }
+
+        .menu-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .menu-list {
+            list-style: none;
+            text-align: center;
+        }
+
+        .menu-list li {
+            margin: 1rem 0;
+        }
+
+        .menu-list a {
+            text-decoration: none;
+            font-size: 0.9rem;
+            color: rgba(44, 44, 44, 0.6);
+            font-weight: normal;
+            padding: 0.3rem 0.8rem;
+            display: inline-block;
+            transition: all 0.3s ease;
+            text-shadow: 0 1px 3px rgba(255, 255, 255, 0.8);
+        }
+
+        .menu-list a:hover {
+            color: rgba(44, 44, 44, 0.9);
+            transform: scale(1.05);
+            text-shadow: 0 1px 4px rgba(255, 255, 255, 1);
+        }
+
+        /* Sections */
+        .section {
+            min-height: 100vh;
+            padding: 4rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .section h2 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        /* Section Colors */
+        .soft h2 {
+            color: #d4a5a5;
+        }
+
+        .ghost h2 {
+            color: #b0c4de;
+        }
+
+        .doll h2 {
+            color: #8b6f47;
+        }
+
+        .witch h2 {
+            color: #d4d4d4;
+        }
+
+        .strawberry h2 {
+            color: #ff69b4;
+        }
+
+        /* Gallery Grid */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .gallery-item {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Hidden class */
+        .hidden {
+            display: none;
+        }
+
+        /* Sparkle effect */
+        .sparkle {
+            position: absolute;
+            pointer-events: none;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,255,255,0.6) 50%, transparent 100%);
+            animation: sparklefall 1.5s ease-out forwards;
+            z-index: 9999;
+        }
+
+        @keyframes sparklefall {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(30px) scale(0.3);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Closet Section -->
+    <div class="closet-container" id="closet-container">
+        <img src="closet.png" alt="Closet" class="closet-image" id="closet-img">
+        
+        <!-- Menu Overlay (appears inside open closet) -->
+        <div class="menu-overlay" id="menu-overlay">
+            <ul class="menu-list">
+                <li><a href="#soft">soft</a></li>
+                <li><a href="#ghost">ghost</a></li>
+                <li><a href="#doll">doll</a></li>
+                <li><a href="#witch">witch</a></li>
+                <li><a href="#strawberry">いちご</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Soft Section -->
+    <section class="section soft" id="soft">
+        <h2>soft</h2>
+        <div class="gallery">
+            <div class="gallery-item"><img src="soft1.jpg" alt="Soft 1"></div>
+            <div class="gallery-item"><img src="soft2.jpg" alt="Soft 2"></div>
+            <div class="gallery-item"><img src="soft3.jpg" alt="Soft 3"></div>
+            <div class="gallery-item"><img src="soft4.jpg" alt="Soft 4"></div>
+            <div class="gallery-item"><img src="soft5.jpg" alt="Soft 5"></div>
+            <div class="gallery-item"><img src="soft6.jpg" alt="Soft 6"></div>
+            <div class="gallery-item"><img src="soft7.jpg" alt="Soft 7"></div>
+            <div class="gallery-item"><img src="soft8.jpg" alt="Soft 8"></div>
+            <div class="gallery-item"><img src="soft9.jpg" alt="Soft 9"></div>
+            <div class="gallery-item"><img src="soft10.jpg" alt="Soft 10"></div>
+            <div class="gallery-item"><img src="soft11.jpg" alt="Soft 11"></div>
+            <div class="gallery-item"><img src="soft12.jpg" alt="Soft 12"></div>
+            <div class="gallery-item"><img src="soft13.jpg" alt="Soft 13"></div>
+            <div class="gallery-item"><img src="soft14.jpg" alt="Soft 14"></div>
+            <div class="gallery-item"><img src="soft15.jpg" alt="Soft 15"></div>
+            <div class="gallery-item"><img src="soft16.jpg" alt="Soft 16"></div>
+            <div class="gallery-item"><img src="soft17.jpg" alt="Soft 17"></div>
+        </div>
+    </section>
+
+    <!-- Ghost Section -->
+    <section class="section ghost" id="ghost">
+        <h2>ghost</h2>
+        <div class="gallery">
+            <div class="gallery-item"><img src="ghost1.jpg" alt="Ghost 1"></div>
+            <div class="gallery-item"><img src="ghost2.jpg" alt="Ghost 2"></div>
+            <div class="gallery-item"><img src="ghost3.jpg" alt="Ghost 3"></div>
+            <div class="gallery-item"><img src="ghost4.jpg" alt="Ghost 4"></div>
+            <div class="gallery-item"><img src="ghost5.jpg" alt="Ghost 5"></div>
+            <div class="gallery-item"><img src="ghost6.jpg" alt="Ghost 6"></div>
+            <div class="gallery-item"><img src="ghost7.jpg" alt="Ghost 7"></div>
+            <div class="gallery-item"><img src="ghost8.jpg" alt="Ghost 8"></div>
+            <div class="gallery-item"><img src="ghost9.jpg" alt="Ghost 9"></div>
+            <div class="gallery-item"><img src="ghost10.jpg" alt="Ghost 10"></div>
+            <div class="gallery-item"><img src="ghost11.jpg" alt="Ghost 11"></div>
+        </div>
+    </section>
+
+    <!-- Doll Section -->
+    <section class="section doll" id="doll">
+        <h2>doll</h2>
+        <div class="gallery">
+            <div class="gallery-item"><img src="doll1.jpg" alt="Doll 1"></div>
+            <div class="gallery-item"><img src="doll2.jpg" alt="Doll 2"></div>
+            <div class="gallery-item"><img src="doll3.jpg" alt="Doll 3"></div>
+            <div class="gallery-item"><img src="doll4.jpg" alt="Doll 4"></div>
+            <div class="gallery-item"><img src="doll5.jpg" alt="Doll 5"></div>
+            <div class="gallery-item"><img src="doll6.jpg" alt="Doll 6"></div>
+            <div class="gallery-item"><img src="doll7.jpg" alt="Doll 7"></div>
+            <div class="gallery-item"><img src="doll8.jpg" alt="Doll 8"></div>
+            <div class="gallery-item"><img src="doll9.jpg" alt="Doll 9"></div>
+            <div class="gallery-item"><img src="doll10.jpg" alt="Doll 10"></div>
+            <div class="gallery-item"><img src="doll11.jpg" alt="Doll 11"></div>
+        </div>
+    </section>
+
+    <!-- Witch Section -->
+    <section class="section witch" id="witch">
+        <h2>witch</h2>
+        <div class="gallery">
+            <div class="gallery-item"><img src="witch1.jpg" alt="Witch 1"></div>
+            <div class="gallery-item"><img src="witch2.jpg" alt="Witch 2"></div>
+            <div class="gallery-item"><img src="witch3.jpg" alt="Witch 3"></div>
+            <div class="gallery-item"><img src="witch4.jpg" alt="Witch 4"></div>
+            <div class="gallery-item"><img src="witch5.jpg" alt="Witch 5"></div>
+            <div class="gallery-item"><img src="witch6.jpg" alt="Witch 6"></div>
+        </div>
+    </section>
+
+    <!-- Strawberry Section -->
+    <section class="section strawberry" id="strawberry">
+        <h2>いちご</h2>
+        <div class="gallery">
+            <div class="gallery-item"><img src="strawberry1.jpg" alt="Strawberry 1"></div>
+            <div class="gallery-item"><img src="strawberry2.jpg" alt="Strawberry 2"></div>
+            <div class="gallery-item"><img src="strawberry3.jpg" alt="Strawberry 3"></div>
+            <div class="gallery-item"><img src="strawberry4.jpg" alt="Strawberry 4"></div>
+            <div class="gallery-item"><img src="strawberry5.jpg" alt="Strawberry 5"></div>
+            <div class="gallery-item"><img src="strawberry6.jpg" alt="Strawberry 6"></div>
+        </div>
+    </section>
+
+    <script>
+        const closetImg = document.getElementById('closet-img');
+        const menuOverlay = document.getElementById('menu-overlay');
+        let isOpen = false;
+
+        closetImg.addEventListener('click', function() {
+            if (!isOpen) {
+                // Open closet
+                closetImg.src = 'closetopen.png';
+                closetImg.classList.add('closet-open');
+                menuOverlay.classList.add('active');
+                isOpen = true;
+            }
+        });
+
+        // Sparkle effect
+        document.addEventListener('click', function(e) {
+            createSparkle(e.pageX, e.pageY);
+        });
+
+        document.addEventListener('touchstart', function(e) {
+            for (let touch of e.touches) {
+                createSparkle(touch.pageX, touch.pageY);
+            }
+        });
+
+        document.addEventListener('touchmove', function(e) {
+            for (let touch of e.touches) {
+                createSparkle(touch.pageX, touch.pageY);
+            }
+        });
+
+        document.addEventListener('mousemove', function(e) {
+            if (Math.random() > 0.92) {
+                createSparkle(e.pageX, e.pageY);
+            }
+        });
+
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            
+            const size = Math.random() * 6 + 3;
+            sparkle.style.width = size + 'px';
+            sparkle.style.height = size + 'px';
+            
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => {
+                sparkle.remove();
+            }, 1500);
+        }
+    </script>
+
+</body>
+</html>
